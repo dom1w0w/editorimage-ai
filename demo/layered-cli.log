@@ -1,0 +1,107 @@
+Script started on 2026-12-06 05:44:02-06:00 [COMMAND="bash demo/run_cli.sh" <not executed on terminal>]
+
+$ layered --version
+layered 0.1.0
+[exit 0]
+
+$ layered --help
+usage: layered [-h] [--version]
+               {new,info,add,text,effect,look,enhance,cutout,export,review,effects,looks,doctor,ui} ...
+
+Layered image editor an AI agent can drive.
+
+positional arguments:
+  {new,info,add,text,effect,look,enhance,cutout,export,review,effects,looks,doctor,ui}
+    new                 create a document
+    info                layers and assets
+    add                 add image layers
+    text                add a text layer
+    effect              add an effect (on a layer, or as an adjustment layer)
+    look                apply a look
+    enhance             automatic correction
+    cutout              AI background removal as a mask
+    export              write the image
+    review              check the document for problems
+    effects             effect catalogue
+    looks               look catalogue
+    doctor              what is installed and what is missing
+    ui                  open the web editor
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit
+[exit 0]
+
+$ layered doctor
+ok  python               3.13.5
+ok  numpy                ok
+ok  PIL                  ok
+ok  fastapi              ok
+ok  mcp                  ok
+--  background removal   pip install -e ".[ai]" in the Layered repo
+ok  inpaint              diffusion
+--  ComfyUI              not reachable at http://127.0.0.1:8188 - generative tools off
+ok  fonts                /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+--  web UI               not built: cd frontend && npm ci && npm run build
+[exit 0]
+
+$ layered new demo/out/cli.json --width 640 --height 400 --background #0B0B0F
+{
+  "path": "/workspace/forks/editorimage-ai/demo/out/cli.json",
+  "width": 640,
+  "height": 400
+}
+[exit 0]
+
+$ layered add demo/out/cli.json demo/input.png
+{
+  "id": "Ld9005a3d",
+  "name": "input",
+  "type": "image",
+  "box": [
+    0.0,
+    0.0,
+    640.0,
+    400.0
+  ],
+  "asset": "a94ab3dc7"
+}
+[exit 0]
+
+$ layered info demo/out/cli.json
+{
+  "name": "cli",
+  "width": 640,
+  "height": 400,
+  "background": "#0B0B0F",
+  "dpi": 72,
+  "path": "/workspace/forks/editorimage-ai/demo/out/cli.json",
+  "undo": 0,
+  "redo": 0,
+  "layers": [
+    {
+      "id": "Ld9005a3d",
+      "name": "input",
+      "type": "image",
+      "box": [
+        0.0,
+        0.0,
+        640.0,
+        400.0
+      ],
+      "asset": "a94ab3dc7"
+    }
+  ],
+  "assets": [
+    {
+      "id": "a94ab3dc7",
+      "name": "input",
+      "width": 640,
+      "height": 400,
+      "generated": false
+    }
+  ]
+}
+[exit 0]
+
+Script done on 2026-12-06 05:44:04-06:00 [COMMAND_EXIT_CODE="0"]
