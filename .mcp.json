@@ -1,7 +1,7 @@
 {
   "mcpServers": {
-    "pedit": {
-      "command": "pedit-mcp",
+    "layered": {
+      "command": "layered-mcp",
       "args": [],
       "env": {}
     }

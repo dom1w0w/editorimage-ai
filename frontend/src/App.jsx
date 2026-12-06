@@ -192,7 +192,7 @@ export default function App() {
   return (
     <div className="app" onDragOver={e => e.preventDefault()} onDrop={onDrop}>
       <header className="topbar">
-        <img src="./logo.svg" alt="" className="logo" /><b className="brand">pedit</b>
+        <img src="./logo.svg" alt="" className="logo" /><b className="brand">Layered</b>
         <button onClick={() => setDialog('new')}>New</button>
         <button onClick={openFile}>Open</button>
         <button disabled={!project} onClick={save} title="Ctrl+S">Save</button>
@@ -276,7 +276,7 @@ export default function App() {
               maskMode={maskMode} clone={clone} setClone={setClone} />
             : <div className="welcome">
               <img src="./logo.svg" alt="" width={72} />
-              <h1>pedit</h1>
+              <h1>Layered</h1>
               <p>A layered image editor that an AI can use for you — and you can always take the mouse back.</p>
               <div className="row">
                 <button className="primary" onClick={() => setDialog('new')}>New document</button>
@@ -328,7 +328,7 @@ export default function App() {
           {cursor && <span>x {cursor.x} · y {cursor.y}</span>}
           <span className="grow" />
           {st.mcp && <span className="hint" title="Any MCP client can edit this document live">MCP: {st.mcp}</span>}
-        </> : <><span className="hint">pedit {st?.version}</span><span className="grow" /></>}
+        </> : <><span className="hint">Layered {st?.version}</span><span className="grow" /></>}
         <a className="credit" href="https://metiu.xyz/" target="_blank" rel="noreferrer">made by metiu.xyz</a>
       </footer>
 

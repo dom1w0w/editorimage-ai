@@ -8,7 +8,7 @@ Node e non puo' compilarla; se il pacchetto partisse senza, ``pedit ui`` e
     python scripts/build_wheel.py            # compila la UI e costruisce
     python scripts/build_wheel.py --no-ui    # riusa frontend/dist come sta
 
-Escono ``dist/pedit_mcp-*.whl`` e ``.tar.gz``. Per pubblicare a mano:
+Escono ``dist/layered-*.whl`` e ``.tar.gz``. Per pubblicare a mano:
 ``python -m twine upload dist/*`` (di norma ci pensa GitHub Actions al tag).
 """
 

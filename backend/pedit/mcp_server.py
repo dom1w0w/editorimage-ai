@@ -8,7 +8,7 @@ Filosofia degli strumenti (la stessa di vedit):
 - ``preview`` restituisce l'immagine vera, cosi' l'agente *guarda* il
   risultato invece di indovinarlo.
 
-Avvio: ``pedit-mcp`` (stdio). Dentro ``pedit ui`` lo stesso server risponde su
+Avvio: ``layered-mcp`` (stdio). Dentro ``layered ui`` lo stesso server risponde su
 ``/mcp/`` e lavora sul documento aperto nel browser.
 """
 
@@ -38,7 +38,7 @@ from .model import BLEND_MODES
 from .store import PRESETS, EditError, Store
 
 ISTRUZIONI = """\
-Editor di immagini a livelli (tipo Photoshop/GIMP), non distruttivo.
+Editor di immagini a livelli, non distruttivo.
 
 Flusso: project_create (o project_open su una foto) -> add_image / add_text /
 add_shape / add_fill -> regolazioni (add_adjustment, apply_look, auto_enhance) ->
@@ -83,7 +83,7 @@ misura prima di correggere, non correggere "a occhio" una foto gia' bruciata.
    cosa e' disponibile qui: chiedilo prima di promettere. I servizi in rete
    costano all'utente: backend="auto" li usa solo se ne ha scelto uno come
    predefinito; nominarne uno esplicitamente solo se l'utente lo chiede.
-6. Livelli come in Photoshop: group_layers / move_layer(into=gruppo) per i
+6. Livelli: group_layers / move_layer(into=gruppo) per i
    gruppi, set_layer(clip=true) per la maschera di ritaglio sul livello sotto,
    mask_stroke per dipingere una maschera (hide/reveal, anche per rifinire uno
    scontorno), paint_stroke(source=[x,y]) e' il timbro clone (heal=true il
@@ -137,7 +137,7 @@ stesso documento. Quando qualcosa non va (errore, strumento scomodo, funzione
 che manca) annotalo con report_issue e prosegui.
 """
 
-mcp = MCPServer(name="pedit", version=__version__, instructions=ISTRUZIONI)
+mcp = MCPServer(name="layered", version=__version__, instructions=ISTRUZIONI)
 
 _PREVISTI = (ValueError, KeyError, FileNotFoundError)
 
@@ -388,7 +388,7 @@ def _con_memoria(out: dict) -> dict:
 
 @_strumento()
 def project_open(path: str) -> dict:
-    """Open a pedit .json document, or a photo (becomes a new unsaved document of its size)."""
+    """Open a Layered .json document, or a photo (becomes a new unsaved document of its size)."""
     s = Store.open(path)
     if s.path:
         _stores[s.path] = s
@@ -1050,7 +1050,7 @@ async def match_color(layer: str, reference: str, amount: float = 1.0, project: 
 @_strumento()
 def comfy_settings(url: str | None = None, checkpoint: str | None = None, upscaler: str | None = None,
                    steps: int | None = None, cfg: float | None = None) -> dict:
-    """Point pedit at a ComfyUI and choose its checkpoint/upscaler. Without args: current settings."""
+    """Point Layered at a ComfyUI and choose its checkpoint/upscaler. Without args: current settings."""
     return comfy.set_config(url=url, checkpoint=checkpoint, upscaler=upscaler, steps=steps, cfg=cfg)
 
 
@@ -1195,7 +1195,7 @@ async def ask_user(domande: list[dict]) -> dict:
     Each: {"domanda": "...", "titolo": "short", "opzioni": [{"etichetta": "...", "descrizione":
     "..."}, ...], "multipla": false}. 2-6 options, recommended first; the user can always type
     another answer. For choices that are theirs: look, crop, format, which version to keep.
-    Needs the editor open (open_ui or pedit ui); otherwise ask in the conversation."""
+    Needs the editor open (open_ui or layered ui); otherwise ask in the conversation."""
     api = sys.modules.get("pedit.api")
     if api is None or not api.S.listeners:
         return {"error": "no editor open: ask the question in the conversation"}
@@ -1225,13 +1225,13 @@ def memory() -> dict:
 
 @_strumento()
 async def system_info() -> dict:
-    """pedit version, optional parts (AI, OpenCV, chat), ComfyUI, where settings and memory
+    """Layered version, optional parts (AI, OpenCV, chat), ComfyUI, where settings and memory
     live, and whether the web editor is open."""
     import importlib.util
     import platform
 
     api = sys.modules.get("pedit.api")
-    return {"pedit": __version__, "python": platform.python_version(),
+    return {"layered": __version__, "python": platform.python_version(),
             "extras": {m: importlib.util.find_spec(m) is not None for m in ("rembg", "cv2", "anthropic")},
             "comfyui": await _off(comfy.status),
             "memory": str(memoria.percorso()),

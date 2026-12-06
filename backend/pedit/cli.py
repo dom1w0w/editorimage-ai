@@ -122,8 +122,8 @@ def cmd_ui(a) -> None:
 
 
 def main(argv: list[str] | None = None) -> None:
-    ap = argparse.ArgumentParser(prog="pedit", description="Layered image editor an AI agent can drive.")
-    ap.add_argument("--version", action="version", version=f"pedit {__version__}")
+    ap = argparse.ArgumentParser(prog="layered", description="Layered image editor an AI agent can drive.")
+    ap.add_argument("--version", action="version", version=f"layered {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("new", help="create a document")
@@ -167,7 +167,7 @@ def main(argv: list[str] | None = None) -> None:
 
     p = sub.add_parser("look", help="apply a look")
     p.add_argument("project")
-    p.add_argument("name", help="a look name: pedit looks lists them")
+    p.add_argument("name", help="a look name: layered looks lists them")
     p.add_argument("--layer")
     p.set_defaults(fn=cmd_look)
 

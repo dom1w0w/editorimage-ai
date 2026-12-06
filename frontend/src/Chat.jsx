@@ -7,7 +7,7 @@ import { cartellaDi, daVista, nomeFile, nomeRif, quando, trovaMenzione } from '.
 
 const LIVELLI = [
   { id: 'editor', nome: 'Only the editor',
-    desc: 'pedit tools, plus reading files, web pages and web search.' },
+    desc: 'Layered tools, plus reading files, web pages and web search.' },
   { id: 'estensioni', nome: 'Editor + my skills and MCP servers',
     desc: 'Your skills, MCP servers, plugins and Chrome. With Claude Code, safe actions run on their own and risky ones are refused.' },
   { id: 'completo', nome: 'Full access to this computer',

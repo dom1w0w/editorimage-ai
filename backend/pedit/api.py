@@ -208,7 +208,7 @@ async def _vita(_app):
             _mcp.app = None
 
 
-app = FastAPI(title="pedit", lifespan=_vita)
+app = FastAPI(title="Layered", lifespan=_vita)
 app.mount("/mcp", _mcp)
 
 _host_consentiti: set[str] = set()
@@ -1013,7 +1013,7 @@ def serve(store: Store | None = None, host: str = "127.0.0.1", port: int = 8770,
     url = f"http://{'127.0.0.1' if host in ('0.0.0.0', '::') else host}:{port}"
     if browser:
         threading.Timer(1.0, lambda: __import__("webbrowser").open(url)).start()
-    print(f"pedit {__version__} - {url}  (MCP: {url}/mcp/)")
+    print(f"Layered {__version__} - {url}  (MCP: {url}/mcp/)")
     uvicorn.run(app, host=host, port=port, log_level="warning")
 
 

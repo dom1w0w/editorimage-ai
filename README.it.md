@@ -1,3 +1,5 @@
+> **Nota:** questo README in italiano è il testo originale (metiutek/editorimage-ai, MIT), conservato come riferimento. Il README di Layered è [README.md](README.md). 7EightMade rebrand of metiutek/editorimage-ai (MIT). Not affiliated with the original author.
+
 <p align="center"><img src="frontend/public/logo.svg" alt="logo pedit" width="96"/></p>
 
 <h1 align="center">pedit — editor di immagini open source con IA, da guidare a parole (MCP)</h1>

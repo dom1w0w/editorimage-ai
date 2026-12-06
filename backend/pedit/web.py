@@ -58,7 +58,7 @@ MAX_BYTES = 40 * 1024 * 1024
 MAX_PAGINA = 5 * 1024 * 1024
 MAX_PIXEL = 100_000_000
 ATTESA_S = 12.0
-UA = f"pedit/{__version__} (image editor; https://github.com/metiutek/editorimage-ai)"
+UA = f"layered/{__version__} (image editor; https://github.com/dom1w0w/editorimage-ai)"
 BRAVE = "https://api.search.brave.com/res/v1"
 
 

@@ -22,15 +22,15 @@ from pathlib import Path
 IMMAGINI = "*.png *.jpg *.jpeg *.webp *.bmp *.tif *.tiff *.gif"
 
 TIPI = {
-    "open": [("Images and pedit documents", IMMAGINI + " *.json"), ("Images", IMMAGINI),
-             ("pedit documents", "*.json"), ("All files", "*.*")],
+    "open": [("Images and Layered documents", IMMAGINI + " *.json"), ("Images", IMMAGINI),
+             ("Layered documents", "*.json"), ("All files", "*.*")],
     "import": [("Images", IMMAGINI), ("All files", "*.*")],
     "file": [("All files", "*.*"), ("Images", IMMAGINI)],
-    "save": [("pedit document", "*.json")],
+    "save": [("Layered document", "*.json")],
     "export": [("PNG", "*.png"), ("JPEG", "*.jpg *.jpeg"), ("WebP", "*.webp"), ("TIFF", "*.tif *.tiff"),
                ("All files", "*.*")],
 }
-TITOLI = {"open": "Open a photo or a pedit document", "import": "Import images as layers",
+TITOLI = {"open": "Open a photo or a Layered document", "import": "Import images as layers",
           "file": "Attach files to the chat", "save": "Save document as", "export": "Export image as"}
 MULTI = {"import", "file"}
 

@@ -569,7 +569,7 @@ PREFISSO_MCP = "mcp__pedit__"
 # passaggi interni di Claude Code che non dicono niente a chi ritocca
 _INTERNI = {"ToolSearch", "TodoWrite", "Task", "Agent", "ExitPlanMode", "EnterPlanMode"}
 
-SISTEMA_CLAUDE_CODE = """Stai lavorando dentro pedit, l'editor di immagini che l'utente ha aperto nel browser.
+SISTEMA_CLAUDE_CODE = """Stai lavorando dentro Layered, l'editor di immagini che l'utente ha aperto nel browser.
 Il documento aperto e' quello che vedi con gli strumenti mcp__pedit__ (project_info per lo
 stato): non passare il parametro project, lavori gia' su quello giusto. Ogni modifica
 compare subito nell'editor dell'utente e si annulla con Ctrl+Z.

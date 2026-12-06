@@ -1,7 +1,7 @@
 """Installazione da repo appena clonata, in un comando: ``python scripts/setup.py``.
 
 Passi: dipendenze Python, interfaccia web compilata, server MCP registrato in
-``.mcp.json``, ``pedit doctor``, test veloci. Rilanciarlo e' sicuro: cio' che
+``.mcp.json``, ``layered doctor``, test veloci. Rilanciarlo e' sicuro: cio' che
 e' gia' a posto viene saltato. Con ``--json`` l'unico output e' un oggetto JSON
 (``result`` ok/warn/fail e la lista dei passi con ``status``, ``detail``,
 ``hint``): e' la forma da leggere per un agente.
@@ -87,11 +87,11 @@ def interfaccia(rebuild: bool) -> None:
 
 
 def registra_mcp(py: str) -> None:
-    exe = Path(py).with_name("pedit-mcp.exe" if os.name == "nt" else "pedit-mcp")
-    cmd = str(exe) if exe.exists() and py != sys.executable else "pedit-mcp"
+    exe = Path(py).with_name("layered-mcp.exe" if os.name == "nt" else "layered-mcp")
+    cmd = str(exe) if exe.exists() and py != sys.executable else "layered-mcp"
     f = RADICE / ".mcp.json"
     cfg = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"mcpServers": {}}
-    cfg.setdefault("mcpServers", {})["pedit"] = {"command": cmd, "args": [], "env": {}}
+    cfg.setdefault("mcpServers", {})["layered"] = {"command": cmd, "args": [], "env": {}}
     f.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
     passo("MCP server", "ok", f".mcp.json -> {cmd}")
 
@@ -118,7 +118,7 @@ def test(py: str) -> None:
 
 def main() -> int:
     global JSON
-    ap = argparse.ArgumentParser(description="install pedit from this repo")
+    ap = argparse.ArgumentParser(description="install Layered from this repo")
     ap.add_argument("--venv", action="store_true", help="dependencies in .venv")
     ap.add_argument("--ai", action="store_true", help="also install the ai extra (rembg, onnxruntime, opencv)")
     ap.add_argument("--no-frontend", action="store_true")
@@ -144,7 +144,7 @@ def main() -> int:
     if JSON:
         print(json.dumps({"result": esito, "steps": PASSI}, indent=2))
     else:
-        log(f"\nresult: {esito}" + ("  -> start with: pedit ui" if esito != "fail" else ""))
+        log(f"\nresult: {esito}" + ("  -> start with: layered ui" if esito != "fail" else ""))
     return 1 if esito == "fail" else 0
 
 

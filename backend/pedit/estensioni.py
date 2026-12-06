@@ -197,7 +197,7 @@ def server_configurati(progetto: str | None = None) -> dict[str, dict]:
 
     def aggiungi(servers: dict | None, origine: str) -> None:
         for nome, conf in (servers or {}).items():
-            if nome == "pedit" or not isinstance(conf, dict) or nome in out:
+            if nome in ("pedit", "layered") or not isinstance(conf, dict) or nome in out:
                 continue
             if conf.get("disabled"):
                 continue

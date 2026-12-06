@@ -148,7 +148,7 @@ class Store:
         if not str(target):
             raise EditError("no save path: pass path=")
         if target.suffix.lower() != ".json":
-            raise EditError("a pedit document is a .json file; to write pixels use export_image")
+            raise EditError("a Layered document is a .json file; to write pixels use export_image")
         target.parent.mkdir(parents=True, exist_ok=True)
         vecchia_base = self.base_dir
         self.path = str(target.resolve())

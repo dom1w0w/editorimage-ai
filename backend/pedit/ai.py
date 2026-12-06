@@ -40,9 +40,9 @@ def status(check_comfy: bool = True) -> dict:
     """Cosa c'e' su questa macchina e cosa manca, in parole."""
     st = {
         "remove_background": {"ok": _ha("rembg"),
-                              "hint": "" if _ha("rembg") else "pip install \"pedit-mcp[ai]\""},
+                              "hint": "" if _ha("rembg") else "pip install -e \".[ai]\" in the Layered repo"},
         "inpaint": {"ok": True, "backend": "opencv" if _ha("cv2") else "diffusion",
-                    "hint": "" if _ha("cv2") else "pip install \"pedit-mcp[ai]\" for better object removal"},
+                    "hint": "" if _ha("cv2") else "pip install -e \".[ai]\" in the Layered repo for better object removal"},
     }
     if check_comfy:
         st["comfyui"] = comfy.status()
@@ -89,7 +89,7 @@ def subject_mask(img: Image.Image, model: str = "isnet-general-use", backend: st
         pid = _servizio("cutout", backend)
         return _in_rete(cloud.cutout, pid, img)
     if not _ha("rembg"):
-        raise AIError("background removal needs the ai extra: pip install \"pedit-mcp[ai]\"")
+        raise AIError("background removal needs the ai extra: pip install -e \".[ai]\" in the Layered repo")
     if model not in MODELLI_SCONTORNO:
         raise AIError(f"unknown model {model!r}; available: {', '.join(MODELLI_SCONTORNO)}")
     import rembg

@@ -24,8 +24,8 @@ from typing import Any, Callable, Iterator
 from . import estensioni, llm, memoria
 from . import mcp_server as ms
 
-SYSTEM = """Sei l'assistente di ritocco dentro pedit, un editor di immagini a livelli
-non distruttivo (tipo Photoshop). Lavori sul documento aperto: ogni tuo strumento e'
+SYSTEM = """Sei l'assistente di ritocco dentro Layered, un editor di immagini a livelli
+non distruttivo. Lavori sul documento aperto: ogni tuo strumento e'
 la stessa operazione dei pulsanti, compare subito nell'editor e si annulla con Ctrl+Z.
 
 Regole:
